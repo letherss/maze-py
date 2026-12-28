@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import argparse
@@ -16,6 +17,7 @@ from src.maze_py import (
     SidewinderGenerator,
     SpanningTreeGenerator,
 )
+from src.maze_py.solvers import AStarSolver
 from src.maze_py.exporters import write_animation_package
 
 
@@ -30,6 +32,7 @@ SOLVERS = {
     "bfs": BreadthFirstSolver,
     "dfs": DepthFirstSolver,
     "dijkstra": DijkstraSolver,
+    "astar": AStarSolver,
 }
 
 
@@ -112,7 +115,7 @@ def parse_args() -> argparse.Namespace:
         "--solver",
         choices=[*SOLVERS, "all"],
         default="bfs",
-        help="Solver to run (bfs is ready; dfs and dijkstra are stubs).",
+        help="Solver to run (bfs, dfs, dijkstra, astar or all).",
     )
     parser.add_argument(
         "--show-paths",
